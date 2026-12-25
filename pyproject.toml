@@ -1,0 +1,42 @@
+[project]
+name = "quant-monster"
+version = "0.1.0"
+description = "A local, open-source market terminal built on ten free tools."
+requires-python = ">=3.11"
+dependencies = [
+    "edgartools>=6.7,<7",
+    "fastapi>=0.115",
+    "financedatabase>=2.5,<3",
+    "financetoolkit>=2.4,<3",
+    "fredapi>=0.5.2,<1",
+    "httpx>=0.27",
+    "openbb-core>=2.0,<3",
+    "openbb-federal-reserve>=2.0,<3",
+    "openbb-yfinance>=2.1,<3",
+    "pandas>=2.2",
+    "python-dotenv>=1.0",
+    "uvicorn>=0.30",
+    "yfinance[repair]>=1.9,<2",
+]
+
+[project.optional-dependencies]
+sentiment = ["torch>=2.6", "transformers>=4.50"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+quant-monster = "qm.__main__:main"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["qm"]
+
+[tool.setuptools.package-data]
+qm = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls real data sources (run with: pytest -m live)"]
+addopts = "-m 'not live'"

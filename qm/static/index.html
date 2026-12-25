@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quant_monster</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>quant<span>_</span>monster</h1>
+  <form id="command">
+    <label for="line" class="sr">Command</label>
+    <input id="line" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="AAPL GP">
+    <button>Go</button>
+  </form>
+  <nav id="functions" aria-label="Screens"></nav>
+</header>
+<main id="desk"></main>
+<footer>Prices can be delayed. For research only, not investment advice. Press <kbd>/</kbd> to type a command, <kbd>Tab</kbd> between panels.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
